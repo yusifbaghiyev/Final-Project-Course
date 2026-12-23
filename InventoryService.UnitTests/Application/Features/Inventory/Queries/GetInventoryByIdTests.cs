@@ -39,7 +39,7 @@ namespace InventoryService.UnitTests.Application.Features.Inventory.Queries
 
             // Assert
             result.Should().NotBeNull();
-            result.Id.Should().Be(inventoryId);
+            result.ProductId.Should().Be(inventory.ProductId);
             result.Quantity.Should().Be(100);
         }
 

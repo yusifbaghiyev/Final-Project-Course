@@ -61,7 +61,8 @@ namespace InventoryService.UnitTests.Application.Features.Inventory.Commands
             var command = new RemoveInventoryStock.Command(inventoryId, quantityToRemove, "SO-001", "Test removal");
             var inventory = new InventoryService.Domain.Entities.Inventory(1, 1, 10);
 
-            _inventoryRepositoryMock.Setup(x => x.GetByIdAsync(inventoryId, It.IsAny<CancellationToken>()))
+            // The database gives the id, so here it stays 0 and the handler's second read asks for 0
+            _inventoryRepositoryMock.Setup(x => x.GetByIdAsync(It.IsAny<int>(), It.IsAny<CancellationToken>()))
                 .ReturnsAsync(inventory);
 
             // Act
